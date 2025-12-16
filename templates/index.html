@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đồ án Thực Hành Trí Tuệ Nhân Tạo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="goHome()">
+                <i class="fas fa-brain me-2"></i>AI PROJECT (SANG)
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div id="home-section" class="app-section active">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold text-dark">Danh Sách Thuật Toán</h1>
+                <p class="text-muted">Chọn một ứng dụng để bắt đầu demo</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card game-card p-4 text-center" onclick="showSection('puzzle-section')">
+                        <div class="icon-box bg-puzzle"><i class="fas fa-th"></i></div>
+                        <h5 class="fw-bold">8-Puzzle</h5>
+                        <p class="small text-muted">Thuật toán AKT (Heuristic)</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card game-card p-4 text-center" onclick="showSection('astar-section')">
+                        <div class="icon-box bg-astar"><i class="fas fa-route"></i></div>
+                        <h5 class="fw-bold">Tìm đường A*</h5>
+                        <p class="small text-muted">Tìm đường đi ngắn nhất</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card game-card p-4 text-center" onclick="showSection('tictactoe-section')">
+                        <div class="icon-box bg-tictactoe"><i class="fas fa-times"></i></div>
+                        <h5 class="fw-bold">Tic Tac Toe</h5>
+                        <p class="small text-muted">Minimax & Cắt tỉa Alpha-Beta</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card game-card p-4 text-center" onclick="showSection('color-section')">
+                        <div class="icon-box bg-color"><i class="fas fa-palette"></i></div>
+                        <h5 class="fw-bold">Tô màu đồ thị</h5>
+                        <p class="small text-muted">Thuật toán Greedy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="puzzle-section" class="app-section">
+            <button class="btn btn-outline-secondary mb-3" onclick="goHome()">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="card p-4 shadow-sm">
+                        <h4 class="text-primary fw-bold mb-3">Cấu hình Puzzle</h4>
+
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab"
+                                    href="#manual-puzzle">Nhập tay</a></li>
+                            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#file-puzzle">Đọc
+                                    File</a></li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="manual-puzzle">
+                                <div class="mb-3">
+                                    <label class="form-label">Trạng thái (9 số):</label>
+                                    <input type="text" class="form-control font-monospace" id="puzzleInput"
+                                        value="2 8 3 1 6 4 7 0 5">
+                                    <div class="form-text small">Ví dụ: 1 2 3 4 5 6 7 8 0 (0 là ô trống)</div>
+                                </div>
+                                <button class="btn btn-outline-secondary w-100 mb-3" onclick="randomPuzzle()">
+                                    <i class="fas fa-dice"></i> Tạo đề ngẫu nhiên
+                                </button>
+                            </div>
+
+                            <div class="tab-pane fade" id="file-puzzle">
+                                <div class="mb-3">
+                                    <label class="form-label">Chọn file .txt:</label>
+                                    <input class="form-control" type="file" id="puzzleFile" accept=".txt">
+                                    <div class="form-text small">File chứa chuỗi số hoặc ma trận 3x3.</div>
+                                </div>
+                                <button class="btn btn-warning w-100 mb-3" onclick="runPuzzleSolve('file')">
+                                    <i class="fas fa-file-upload"></i> Đọc File & Giải
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Thuật toán Heuristic:</label>
+                            <select class="form-select" id="heuristicSelect">
+                                <option value="manhattan">Khoảng cách Manhattan (Tối ưu)</option>
+                                <option value="misplaced">Số ô sai vị trí (Misplaced)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-primary w-100 mb-3" onclick="runPuzzleSolve('manual')">
+                            <i class="fas fa-brain"></i> Giải Thuật Toán
+                        </button>
+
+                        <div id="puzzle-controls" class="text-center p-3 bg-light rounded border"
+                            style="display: none;">
+                            <h6 class="fw-bold text-success">Đã tìm thấy lời giải!</h6>
+                            <div class="d-flex justify-content-between small text-muted mb-2">
+                                <span>Bước: <b id="step-display">0</b>/<span id="total-steps">0</span></span>
+                                <span>Duyệt: <b id="nodes-explored">0</b> nodes</span>
+                            </div>
+
+                            <div class="btn-group">
+                                <button class="btn btn-outline-dark" onclick="prevStep()"><i
+                                        class="fas fa-step-backward"></i></button>
+                                <button class="btn btn-dark" onclick="togglePlay()" id="btn-play"><i
+                                        class="fas fa-play"></i></button>
+                                <button class="btn btn-outline-dark" onclick="nextStep()"><i
+                                        class="fas fa-step-forward"></i></button>
+                            </div>
+                        </div>
+
+                        <div id="puzzle-msg" class="mt-2 text-danger fw-bold"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 d-flex align-items-center justify-content-center">
+                    <div class="p-3 bg-dark rounded shadow">
+                        <div id="puzzle-board" class="puzzle-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="astar-section" class="app-section">
+            <button class="btn btn-outline-secondary mb-3" onclick="goHome()">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3 shadow-sm mb-3">
+                        <h5 class="mb-3 text-primary">Cấu hình Tìm đường</h5>
+
+                        <div class="row mb-2">
+                            <div class="col-6">
+                                <label class="form-label fw-bold">Bắt đầu</label>
+                                <input type="text" id="startNode" class="form-control text-uppercase"
+                                    placeholder="VD: A">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold">Kết thúc</label>
+                                <input type="text" id="endNode" class="form-control text-uppercase" placeholder="VD: F">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Thuật toán:</label>
+                            <select class="form-select" id="astarAlgorithm">
+                                <option value="astar">A* (A-Star) - Tối ưu nhất</option>
+                                <option value="dijkstra">Dijkstra (Không dùng Heuristic)</option>
+                            </select>
+                        </div>
+
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab"
+                                    href="#manual-astar">Nhập tay</a></li>
+                            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#file-astar">File</a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="manual-astar">
+                                <textarea id="manualGraphInput" class="form-control font-monospace" rows="8"
+                                    style="font-size: 12px;">
+A B 4
+A C 2
+B E 3
+C D 2
+C F 4
+D E 3
+D F 1
+E F 1
+HEURISTIC
+H A 6
+H B 4
+H C 4
+H D 2
+H E 1
+H F 0
+                                </textarea>
+                                <button class="btn btn-outline-primary w-100 mt-2 btn-sm" onclick="previewGraph()">
+                                    <i class="fas fa-eye"></i> Vẽ trước đồ thị
+                                </button>
+                                <button class="btn btn-primary w-100 mt-2" onclick="runAStar('manual')">
+                                    <i class="fas fa-play me-2"></i>Tìm đường
+                                </button>
+                            </div>
+
+                            <div class="tab-pane fade" id="file-astar">
+                                <input class="form-control mb-2" type="file" id="graphFile" accept=".txt">
+                                <button class="btn btn-warning w-100" onclick="runAStar('file')">
+                                    <i class="fas fa-file-upload me-2"></i>Đọc File & Chạy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card p-3 bg-dark text-white" style="height: 200px; overflow-y: auto;">
+                        <pre id="astar-log" style="font-size: 0.8rem; color: #0f0;">Sẵn sàng...</pre>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div id="mynetwork" class="shadow-sm border bg-white rounded" style="height: 600px;"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="tictactoe-section" class="app-section">
+            <button class="btn btn-outline-secondary mb-3" onclick="goHome()">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h2 class="fw-bold mb-2 text-gradient">Tic Tac Toe Ultimate</h2>
+                    <p class="text-muted mb-4">Thách đấu AI - Minimax Alpha Beta</p>
+
+                    <div class="card p-3 shadow-sm mb-4 d-inline-block bg-white rounded-4">
+                        <div class="d-flex gap-3 align-items-center flex-wrap justify-content-center">
+
+                            <div class="input-group" style="width: auto;">
+                                <span class="input-group-text bg-light"><i class="fas fa-th"></i></span>
+                                <select class="form-select fw-bold" id="boardSizeSelect" onchange="resetTicTacToe()">
+                                    <option value="3">3 x 3</option>
+                                    <option value="4">4 x 4</option>
+                                    <option value="5">5 x 5</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group" style="width: auto;">
+                                <span class="input-group-text bg-light"><i class="fas fa-user-clock"></i></span>
+                                <select class="form-select fw-bold" id="starterSelect" onchange="resetTicTacToe()">
+                                    <option value="human">Tôi đi trước (X)</option>
+                                    <option value="ai">AI đi trước (X)</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group" style="width: auto;">
+                                <span class="input-group-text bg-light"><i class="fas fa-signal"></i></span>
+                                <select class="form-select fw-bold" id="difficultySelect">
+                                    <option value="easy">Dễ</option>
+                                    <option value="medium">Vừa</option>
+                                    <option value="hard" selected>Khó</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-primary fw-bold px-4 rounded-pill" onclick="resetTicTacToe()">
+                                <i class="fas fa-redo me-2"></i>Chơi lại
+                            </button>
+                        </div>
+
+                        <div class="mt-3">
+                            <div class="form-check form-switch d-inline-block">
+                                <input class="form-check-input" type="checkbox" id="heatmapToggle" checked>
+                                <label class="form-check-label fw-bold text-secondary" for="heatmapToggle">
+                                    <i class="fas fa-fire text-danger"></i> Hiện suy nghĩ của AI (Heatmap)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center">
+                        <div class="game-container p-3 rounded-4 shadow-lg">
+                            <div id="ttt-board" class="tictactoe-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="ttt-result" class="mt-4 fw-bold fs-3 text-secondary" style="min-height: 40px;"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="color-section" class="app-section">
+            <button class="btn btn-outline-secondary mb-3" onclick="goHome()">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </button>
+
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-3 shadow-sm mb-3">
+                        <h5 class="mb-3 text-warning fw-bold">Cấu hình Tô màu</h5>
+
+                        <label class="form-label fw-bold">Chọn thuật toán:</label>
+                        <select class="form-select mb-3" id="colorAlgorithm" onchange="toggleColorInput()">
+                            <option value="greedy">Greedy (Nhanh - Mặc định)</option>
+                            <option value="optimal">Tối ưu (Tìm số màu ít nhất)</option>
+                            <option value="check_k">Thử thách (Nhập số màu K)</option>
+                        </select>
+
+                        <div id="kColorInputDiv" class="mb-3" style="display: none;">
+                            <label class="form-label">Số màu giới hạn (K):</label>
+                            <input type="number" id="kColors" class="form-control" min="1" value="3">
+                        </div>
+
+                        <hr>
+
+                        <ul class="nav nav-tabs mb-3">
+                            <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab"
+                                    href="#manual-color">Nhập tay</a></li>
+                            <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#file-color">File</a>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="manual-color">
+                                <textarea id="colorGraphInput" class="form-control font-monospace" rows="8"
+                                    style="font-size: 12px;">
+A B
+A C
+A D
+B C
+C D
+D E
+E A
+                                </textarea>
+                                <div class="form-text small mb-2">Nhập cạnh: Đỉnh1 Đỉnh2</div>
+                                <button class="btn btn-primary w-100" onclick="runGraphColoring('manual')">
+                                    <i class="fas fa-palette me-2"></i>Tô Màu
+                                </button>
+                            </div>
+
+                            <div class="tab-pane fade" id="file-color">
+                                <div class="mb-3">
+                                    <label class="form-label">Chọn file graph:</label>
+                                    <input class="form-control" type="file" id="colorFile" accept=".txt">
+                                </div>
+                                <button class="btn btn-warning w-100" onclick="runGraphColoring('file')">
+                                    <i class="fas fa-file-upload me-2"></i>Đọc & Tô
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info" id="color-result-box" style="display:none;">
+                        <div id="color-msg"></div>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <div id="coloring-network" class="shadow-sm border bg-white rounded" style="height: 500px;"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+
+</html>

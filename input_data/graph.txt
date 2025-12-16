@@ -1,0 +1,38 @@
+# --- ĐỒ THỊ GIAO THÔNG PHỨC TẠP ---
+# Start: A
+# End: L
+# Có nhiều đường đi, nhưng A* sẽ tìm ra đường A -> C -> G -> K -> L
+
+# DANH SÁCH CẠNH (Start End Weight)
+A B 3
+A C 2
+B D 4
+B E 5
+C F 6
+C G 3
+D H 2
+E H 3
+F I 4
+G J 3
+G K 4
+H L 7
+I L 6
+J L 5
+K L 2
+D E 1
+F G 2
+
+# HEURISTIC (Khoảng cách chim bay đến L)
+HEURISTIC
+H A 12
+H B 10
+H C 9
+H D 8
+H E 7
+H F 8
+H G 6
+H H 5
+H I 4
+H J 4
+H K 2
+H L 0

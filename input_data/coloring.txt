@@ -1,0 +1,24 @@
+# ĐỒ THỊ PHỨC TẠP (Test Backtracking)
+# Đây là đồ thị có nhiều tam giác và kết nối chéo.
+# Greedy có thể dùng 4-5 màu, nhưng Tối ưu (Backtracking) có thể tìm ra 3 hoặc 4.
+
+1 2
+1 5
+1 6
+2 3
+2 7
+3 4
+3 8
+4 5
+4 9
+5 10
+6 8
+6 9
+7 9
+7 10
+8 10
+1 3
+2 4
+3 5
+4 1
+5 2

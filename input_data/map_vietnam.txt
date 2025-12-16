@@ -1,0 +1,45 @@
+# BẢN ĐỒ MIỀN BẮC VIỆT NAM (Mở rộng)
+# Thử thách: Tô màu sao cho các tỉnh giáp nhau khác màu
+
+HaNoi VinhPhuc
+HaNoi ThaiNguyen
+HaNoi BacGiang
+HaNoi BacNinh
+HaNoi HungYen
+HaNoi HaNam
+HaNoi HoaBinh
+HaNoi PhuTho
+
+VinhPhuc PhuTho
+VinhPhuc ThaiNguyen
+
+ThaiNguyen BacKan
+ThaiNguyen LangSon
+ThaiNguyen BacGiang
+
+BacGiang LangSon
+BacGiang QuangNinh
+BacGiang BacNinh
+BacGiang HaiDuong
+
+BacNinh HungYen
+BacNinh HaiDuong
+
+HaiDuong HungYen
+HaiDuong ThaiBinh
+HaiDuong HaiPhong
+HaiDuong QuangNinh
+
+HaiPhong QuangNinh
+HaiPhong ThaiBinh
+
+HungYen ThaiBinh
+HungYen HaNam
+
+HaNam ThaiBinh
+HaNam NamDinh
+HaNam NinhBinh
+HaNam HoaBinh
+
+NinhBinh HoaBinh
+NinhBinh NamDinh

@@ -1,0 +1,37 @@
+# --- KỊCH BẢN: ĐƯỜNG CAO TỐC vs ĐƯỜNG LÀNG ---
+# Start: A
+# End: Z
+# A -> B -> C -> Z: Đường cao tốc (Chi phí 10 mỗi đoạn, nhưng thẳng tắp)
+# A -> D -> ...: Đường làng (Chi phí 1 mỗi đoạn, nhưng đi vòng vèo vô tận)
+
+# CẠNH
+A B 10
+B C 10
+C Z 10
+
+# Bẫy đường làng (Rẻ nhưng dài dòng)
+A D 1
+D E 1
+E F 1
+F G 1
+G H 1
+H I 1
+I J 1
+# Đường cụt hoặc nối về rất xa
+J Z 100 
+
+# HEURISTIC (A* nhìn thấy trước tương lai)
+HEURISTIC
+H A 30
+H B 20
+H C 10
+H Z 0
+
+# Heuristic cảnh báo đường làng đi sai hướng (H tăng dần hoặc không giảm)
+H D 40
+H E 41
+H F 42
+H G 43
+H H 44
+H I 45
+H J 50
